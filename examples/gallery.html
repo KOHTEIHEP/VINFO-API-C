@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin gallery</title>
+<style>
+  body { margin: 0; padding: 24px; background: #081b28; color: #e6f0f5; font: 16px system-ui, sans-serif; }
+  form { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  select, input { padding: 8px 12px; border: 1px solid #2b7096; border-radius: 6px; background: #0d2636; color: inherit; font: inherit; }
+  #skins { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  figure { margin: 0; padding: 16px; border-radius: 8px; background: #0d2636; }
+  img { width: 100%; height: 90px; object-fit: contain; }
+  figcaption { margin-top: 12px; }
+  small { color: #8fb3c7; }
+</style>
+
+<!-- Open this file in a browser: no server or build is needed. -->
+<form id="form">
+  <label>Weapon <select name="weapon"></select></label>
+  <label>Price from <input name="priceFrom" type="number" min="0" step="100" value="1500"></label>
+</form>
+<div id="skins" aria-live="polite"></div>
+
+<script type="module">
+  const API = 'https://data.vinfo-api.com';
+  const VP = '85ad13f7-3d1b-5128-9eb2-7cd8ee0b5741'; // VALORANT Points
+  const form = document.getElementById('form');
+  const box = document.getElementById('skins');
+
+  async function get(path) {
+    const { data, error } = await (await fetch(`${API}/${path}`)).json();
+    if (error) throw new Error(error);
+    return data;
+  }
+
+  function card(skin) {
+    const figure = document.createElement('figure');
+    const img = Object.assign(new Image(), { loading: 'lazy', src: skin.displayIcon, alt: '' });
+    const caption = document.createElement('figcaption');
+    const price = document.createElement('small');
+    price.textContent = `${skin.price[VP]} VP`;
+    caption.append(skin.name, document.createElement('br'), price);
+    figure.append(img, caption);
+    return figure;
+  }
+
+  let last = 0;
+  async function show() {
+    const mine = ++last;
+    const params = new URLSearchParams({ with: 'price', sort: '-price', fields: 'name,price,displayIcon' });
+    for (const [key, value] of new FormData(form)) if (value) params.set(key, value);
+    try {
+      const skins = await get(`weaponSkins?${params}`);
+      if (mine === last) box.replaceChildren(...(skins.length ? skins.map(card) : ['Nothing found']));
+    } catch (e) {
+      if (mine === last) box.textContent = e.message;
+    }
+  }
+
+  const weapons = Object.values(await get('weaponSkins2?limit=1&fields=name'));
+  form.weapon.append(...weapons.map((w) => new Option(w.displayName, w.displayName, false, w.displayName === 'Vandal')));
+  form.addEventListener('input', show);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  show();
+</script>
+</html>

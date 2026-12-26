@@ -10,6 +10,14 @@ All of VALORANT in one API: skins, bundles, prices, agent mastery, and animated 
 | media.vinfo-api.com | Images, animations and sounds, linked from the JSON |
 | [dashboard.vinfo-api.com](https://dashboard.vinfo-api.com) | Query builder with examples, field reference and ready-made code |
 
+## Dashboard
+
+Pick a section, set the conditions, and copy the finished query or code.
+
+[![Query builder with Vandal skins above 2,000 VP](docs/dashboard.webp)](https://dashboard.vinfo-api.com/weaponSkins?weapon=Vandal&priceFrom=2000&sort=-price)
+
+[![All sections of the API](docs/sections.webp)](https://dashboard.vinfo-api.com)
+
 ## Quick start
 
 Vandal skins that cost 2,000 VP or more, most expensive first:
@@ -181,6 +189,19 @@ GET https://data.vinfo-api.com/weapons?costFrom=1&fields=name,cost,stats.magazin
 | [`matchmakingQueues?enabled=true&include=maps`](https://data.vinfo-api.com/matchmakingQueues?enabled=true&include=maps) | Queues enabled right now and their maps |
 | [`contracts?type=battlepass&sort=-startTime&limit=1`](https://data.vinfo-api.com/contracts?type=battlepass&sort=-startTime&limit=1) | Latest battle pass |
 | [`weaponSkins?with=price&sort=random&limit=1`](https://data.vinfo-api.com/weaponSkins?with=price&sort=random&limit=1) | A random skin that has a price |
+
+## Ready-made scripts
+
+They are in the [examples](examples) folder and need no extra libraries.
+
+| File | What it does | Run |
+|---|---|---|
+| [skin_prices.py](examples/skin_prices.py) | Saves skins and prices to a CSV file | `python skin_prices.py Vandal` |
+| [download_cards.py](examples/download_cards.py) | Downloads animated player cards as MP4 | `python download_cards.py 5` |
+| [random-skin.mjs](examples/random-skin.mjs) | Prints a random skin with its price, edition and bundles | `node random-skin.mjs Vandal` |
+| [gallery.html](examples/gallery.html) | Skin gallery with weapon and price filters | Open in a browser |
+
+![Skin gallery from examples/gallery.html](docs/gallery.webp)
 
 ## Errors
 

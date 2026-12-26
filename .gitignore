@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Python and Node.js
+__pycache__/
+.venv/
+node_modules/
+
+# Results of the examples
+/cards/
+/skin_prices.csv
+/examples/cards/
+/examples/skin_prices.csv
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
