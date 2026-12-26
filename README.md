@@ -1,6 +1,6 @@
 # VINFO-API C
 
-<img width="2131" height="1308" alt="image" src="https://github.com/user-attachments/assets/72a87118-7399-4605-aec2-66b7fd1017dd" />
+[![VINFO-API C home page](docs/home.webp)](https://data.vinfo-api.com)
 
 All of VALORANT in one API: skins, bundles, prices, agent mastery, and animated player cards. The data, images, and animations are taken directly from the game files. Responses are JSON, in English or Russian.
 
