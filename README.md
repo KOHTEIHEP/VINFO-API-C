@@ -60,54 +60,54 @@ data = requests.get("https://data.vinfo-api.com/weaponSkins?weapon=Vandal&priceF
 
 ## Sections
 
-Each section is an address: `data.vinfo-api.com/<section>`. Counts are for patch 13.11.
+Each section is an address: `data.vinfo-api.com/<section>`.
 
 **Items**
 
-| Section | Items | Contents |
-|---|---:|---|
-| [`weaponSkins`](https://data.vinfo-api.com/weaponSkins) | 1443 | Weapon skins with levels, chromas and prices |
-| [`weaponSkins2`](https://data.vinfo-api.com/weaponSkins2) | 21 | The same skins grouped by weapon |
-| [`bundles`](https://data.vinfo-api.com/bundles) | 332 | Bundles and their contents |
-| [`playerCards`](https://data.vinfo-api.com/playerCards) | 1040 | Player cards, including 162 animated ones |
-| [`sprays`](https://data.vinfo-api.com/sprays) | 943 | Sprays with animations and sounds |
-| [`charms`](https://data.vinfo-api.com/charms) | 929 | Gun buddies |
-| [`flexes`](https://data.vinfo-api.com/flexes) | 24 | Flexes |
-| [`playerTitles`](https://data.vinfo-api.com/playerTitles) | 460 | Player titles |
-| [`levelBorders`](https://data.vinfo-api.com/levelBorders) | 25 | Level borders |
+| Section | Contents |
+|---|---|
+| [`weaponSkins`](https://data.vinfo-api.com/weaponSkins) | Weapon skins with levels, chromas and prices |
+| [`weaponSkins2`](https://data.vinfo-api.com/weaponSkins2) | The same skins grouped by weapon |
+| [`bundles`](https://data.vinfo-api.com/bundles) | Bundles and their contents |
+| [`playerCards`](https://data.vinfo-api.com/playerCards) | Player cards, including animated ones |
+| [`sprays`](https://data.vinfo-api.com/sprays) | Sprays with animations and sounds |
+| [`charms`](https://data.vinfo-api.com/charms) | Gun buddies |
+| [`flexes`](https://data.vinfo-api.com/flexes) | Flexes |
+| [`playerTitles`](https://data.vinfo-api.com/playerTitles) | Player titles |
+| [`levelBorders`](https://data.vinfo-api.com/levelBorders) | Level borders |
 
 **Agents**
 
-| Section | Items | Contents |
-|---|---:|---|
-| [`characters`](https://data.vinfo-api.com/characters) | 30 | Agents, roles and abilities |
-| [`agentMastery`](https://data.vinfo-api.com/agentMastery) | 30 | Agent mastery: poses, backgrounds, borders, voice lines |
-| [`characterRoles`](https://data.vinfo-api.com/characterRoles) | 4 | Agent roles |
+| Section | Contents |
+|---|---|
+| [`characters`](https://data.vinfo-api.com/characters) | Agents, roles and abilities |
+| [`agentMastery`](https://data.vinfo-api.com/agentMastery) | Agent mastery: poses, backgrounds, borders, voice lines |
+| [`characterRoles`](https://data.vinfo-api.com/characterRoles) | Agent roles |
 
 **Match**
 
-| Section | Items | Contents |
-|---|---:|---|
-| [`weapons`](https://data.vinfo-api.com/weapons) | 34 | Weapons with cost, stats and damage |
-| [`armors`](https://data.vinfo-api.com/armors) | 3 | Armor |
-| [`maps`](https://data.vinfo-api.com/maps) | 27 | Maps |
-| [`gameModes`](https://data.vinfo-api.com/gameModes) | 19 | Game modes |
-| [`matchmakingQueues`](https://data.vinfo-api.com/matchmakingQueues) | 33 | Matchmaking queues and their maps |
-| [`draftAbilities`](https://data.vinfo-api.com/draftAbilities) | 99 | Gauntlet: Glitched abilities and upgrades |
-| [`draftFactions`](https://data.vinfo-api.com/draftFactions) | 8 | Gauntlet: Glitched teams |
+| Section | Contents |
+|---|---|
+| [`weapons`](https://data.vinfo-api.com/weapons) | Weapons with cost, stats and damage |
+| [`armors`](https://data.vinfo-api.com/armors) | Armor |
+| [`maps`](https://data.vinfo-api.com/maps) | Maps |
+| [`gameModes`](https://data.vinfo-api.com/gameModes) | Game modes |
+| [`matchmakingQueues`](https://data.vinfo-api.com/matchmakingQueues) | Matchmaking queues and their maps |
+| [`draftAbilities`](https://data.vinfo-api.com/draftAbilities) | Gauntlet: Glitched abilities and upgrades |
+| [`draftFactions`](https://data.vinfo-api.com/draftFactions) | Gauntlet: Glitched teams |
 
 **Progress and store**
 
-| Section | Items | Contents |
-|---|---:|---|
-| [`contracts`](https://data.vinfo-api.com/contracts) | 88 | Battle passes and contracts |
-| [`seasons`](https://data.vinfo-api.com/seasons) | 62 | Episodes and acts |
-| [`competitiveTierTables`](https://data.vinfo-api.com/competitiveTierTables) | 5 | Competitive ranks |
-| [`currencies`](https://data.vinfo-api.com/currencies) | 4 | Currencies |
-| [`contentTiers`](https://data.vinfo-api.com/contentTiers) | 5 | Skin editions |
-| [`themes`](https://data.vinfo-api.com/themes) | 465 | Skin collections |
+| Section | Contents |
+|---|---|
+| [`contracts`](https://data.vinfo-api.com/contracts) | Battle passes and contracts |
+| [`seasons`](https://data.vinfo-api.com/seasons) | Episodes and acts |
+| [`competitiveTierTables`](https://data.vinfo-api.com/competitiveTierTables) | Competitive ranks |
+| [`currencies`](https://data.vinfo-api.com/currencies) | Currencies |
+| [`contentTiers`](https://data.vinfo-api.com/contentTiers) | Skin editions |
+| [`themes`](https://data.vinfo-api.com/themes) | Skin collections |
 
-In `weaponSkins2` the count is the number of weapons, and `data` is an object keyed by weapon ID instead of a list.
+In `weaponSkins2`, `data` is an object keyed by weapon ID instead of a list.
 
 ## Filters
 
