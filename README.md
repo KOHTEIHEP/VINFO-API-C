@@ -192,7 +192,7 @@ GET https://data.vinfo-api.com/weapons?costFrom=1&fields=name,cost,stats.magazin
 
 ## Ready-made scripts
 
-They are in the [examples](examples) folder and need no extra libraries.
+They are in the [examples](examples) folder and need no extra libraries. [See what each one outputs](examples/README.md).
 
 | File | What it does | Run |
 |---|---|---|
@@ -201,7 +201,7 @@ They are in the [examples](examples) folder and need no extra libraries.
 | [random-skin.mjs](examples/random-skin.mjs) | Prints a random skin with its price, edition and bundles | `node random-skin.mjs Vandal` |
 | [gallery.html](examples/gallery.html) | Skin gallery with weapon and price filters | Open in a browser |
 
-![Skin gallery from examples/gallery.html](docs/gallery.webp)
+![Skin gallery from examples/gallery.html](docs/examples/gallery.webp)
 
 ## Errors
 
